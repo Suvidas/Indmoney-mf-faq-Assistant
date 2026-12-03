@@ -1,19 +1,20 @@
 // Short passages Money Sutra can answer from, taken from the pages in sources.js.
 // fund: which scheme the passage is about (null = general). page: PDF page to open.
+// values: the bare fact for each topic, used when one message covers several funds.
 // related: a follow-up question to offer under the answer.
 import { FUNDS } from "./funds.js";
 
 const fundPassages = FUNDS.flatMap((f) => {
   const { factsheet, page, sid, kim } = f.sources;
   return [
-    { id: "expense", topics: ["expense"], source: factsheet, page: f.pages.factsheet, text: `The expense ratio of ${f.name} (Direct Plan) is ${f.expense}.` },
-    { id: "exit", topics: ["exit"], source: factsheet, page: f.pages.factsheet, text: `${f.name} exit load: ${f.exit}` },
-    { id: "minimum", topics: ["sip", "minimum"], source: factsheet, page: f.pages.factsheet, text: `The minimum SIP for ${f.name} is ${f.sip}, and the minimum one-time investment is ${f.lump}.`, related: f.related },
-    { id: "benchmark", topics: ["benchmark"], source: factsheet, page: f.pages.factsheet, text: `The benchmark of ${f.name} is ${f.benchmark}.` },
-    { id: "risk", topics: ["risk"], source: kim, page: 1, text: `The riskometer of ${f.name} says: "The risk of the scheme is ${f.risk} risk".` },
-    { id: "about", topics: ["about"], source: page, text: `${f.name}: ${f.type}.` },
-    { id: "lockin", topics: ["lockin"], source: page, text: `Lock-in period of ${f.name}: ${f.lockin}.` },
-    { id: "redemption", topics: ["redemption"], source: sid, page: f.pages.sid, text: `${f.name} redemption proceeds are dispatched within 3 working days of the receipt of valid redemption request.` },
+    { id: "expense", topics: ["expense"], source: factsheet, page: f.pages.factsheet, text: `The expense ratio of ${f.name} (Direct Plan) is ${f.expense}.`, values: { expense: f.expense } },
+    { id: "exit", topics: ["exit"], source: factsheet, page: f.pages.factsheet, text: `${f.name} exit load: ${f.exit}`, values: { exit: f.exitShort } },
+    { id: "minimum", topics: ["sip", "minimum"], source: factsheet, page: f.pages.factsheet, text: `The minimum SIP for ${f.name} is ${f.sip}, and the minimum one-time investment is ${f.lump}.`, values: { sip: f.sip, minimum: `SIP ${f.sip}, one-time ${f.lump}` }, related: f.related },
+    { id: "benchmark", topics: ["benchmark"], source: factsheet, page: f.pages.factsheet, text: `The benchmark of ${f.name} is ${f.benchmark}.`, values: { benchmark: f.benchmark } },
+    { id: "risk", topics: ["risk"], source: kim, page: 1, text: `The riskometer of ${f.name} says: "The risk of the scheme is ${f.risk} risk".`, values: { risk: `${f.risk} risk` } },
+    { id: "about", topics: ["about"], source: page, text: `${f.name}: ${f.type}.`, values: { about: f.type } },
+    { id: "lockin", topics: ["lockin"], source: page, text: `Lock-in period of ${f.name}: ${f.lockin}.`, values: { lockin: f.lockin.replace(/ from.*/, "") } },
+    { id: "redemption", topics: ["redemption"], source: sid, page: f.pages.sid, text: `${f.name} redemption proceeds are dispatched within 3 working days of the receipt of valid redemption request.`, values: { redemption: "within 3 working days" } },
   ].map((passage) => ({ ...passage, id: `${f.id}-${passage.id}`, fund: f.id }));
 });
 

@@ -52,7 +52,8 @@ Money Sutra is a team of agents. The customer only ever talks to one chatbot.
 |---|---|
 | "What is the ER?" on the Large Cap page | Large Cap expert |
 | "ER of small cap?" on the Large Cap page | Small Cap expert |
-| "ER of small cap and mid cap?" | Both experts, in one combined answer |
+| "ER of small cap and mid cap?" | Both experts, in one message |
+| "ER of all five funds?" | All five experts, in one message |
 | Something that names no fund, on a page about no fund | Gemini works out the fund. If it can't, the customer is asked to choose |
 
 **How an expert answers:** it finds the matching passages in its documents, and Gemini words the answer from them. An answer is thrown away if it has a number that isn't in the passage. Experts never calculate, compare returns or read charts.

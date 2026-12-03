@@ -3,6 +3,9 @@ export default [
   "id": "managers",
   "keywords": "who manages manager managing handles runs",
   "text": "quant Flexi Cap Fund is managed by Sandeep Tandon (since 07 January 2022), Jignesh Shah (since 20 February 2026), Sameer Kate (since 06 March 2025), Sanjeev Sharma (since 03 October 2019), Ankit Pande (since 10 May 2020), Yug Tibrewal (since 06 March 2025), Varun Pattani (since 19 February 2025), Ayusha Kumbhat (since 19 February 2025).",
+  "values": {
+   "managers": "Sandeep Tandon, Jignesh Shah, Sameer Kate, Sanjeev Sharma, Ankit Pande, Yug Tibrewal, Varun Pattani, Ayusha Kumbhat"
+  },
   "page": 37,
   "source": "factsheet",
   "fact": true
@@ -11,6 +14,9 @@ export default [
   "id": "experience",
   "keywords": "manager experience experienced years",
   "text": "Total experience of the fund managers of quant Flexi Cap Fund: Sandeep Tandon 33 Years, Jignesh Shah 33 Years, Sameer Kate 31 Years, Sanjeev Sharma 21 Years, Ankit Pande 16 Years, Yug Tibrewal 8 Years, Varun Pattani 5 Years, Ayusha Kumbhat 3 Years.",
+  "values": {
+   "experience": "Sandeep Tandon 33 Years, Jignesh Shah 33 Years, Sameer Kate 31 Years, Sanjeev Sharma 21 Years, Ankit Pande 16 Years, Yug Tibrewal 8 Years, Varun Pattani 5 Years, Ayusha Kumbhat 3 Years"
+  },
   "page": 37,
   "source": "factsheet",
   "fact": true
@@ -19,6 +25,9 @@ export default [
   "id": "holdings",
   "keywords": "holdings holds stocks shares companies top 10 biggest largest",
   "text": "Top 10 holdings of quant Flexi Cap Fund, as % of net assets: Samvrdhna Mthrsn Intl Ltd 9.33, Reliance Industries Ltd 9.21, Itc Ltd 8.56, Adani Power Ltd 7.50, Adani Enterprises Limited 6.94, Icici Prudential Amc Ltd 6.24, Bharti Airtel Limited 5.39, Divi S Laboratories Ltd 4.82, Aurobindo Pharma Ltd 4.64, Tata Consultancy Serv Lt 4.08.",
+  "values": {
+   "holdings": "Samvrdhna Mthrsn Intl Ltd 9.33, Reliance Industries Ltd 9.21, Itc Ltd 8.56, Adani Power Ltd 7.50, Adani Enterprises Limited 6.94, Icici Prudential Amc Ltd 6.24, Bharti Airtel Limited 5.39, Divi S Laboratories Ltd 4.82, Aurobindo Pharma Ltd 4.64, Tata Consultancy Serv Lt 4.08"
+  },
   "page": 37,
   "source": "factsheet",
   "fact": true
@@ -27,6 +36,9 @@ export default [
   "id": "aum",
   "keywords": "aum size assets under management how big corpus fund size",
   "text": "The AUM of quant Flexi Cap Fund is Rs. 7,705.78 Cr as on 30 November 2026.",
+  "values": {
+   "aum": "Rs. 7,705.78 Cr"
+  },
   "page": 37,
   "source": "factsheet",
   "fact": true
@@ -35,6 +47,9 @@ export default [
   "id": "nav",
   "keywords": "nav price net asset value unit",
   "text": "The NAV of quant Flexi Cap Fund (Direct Growth) is 122.51 as on 30 November 2026.",
+  "values": {
+   "nav": "122.51"
+  },
   "page": 37,
   "source": "factsheet",
   "fact": true
@@ -43,6 +58,9 @@ export default [
   "id": "inception",
   "keywords": "inception launched launch start started old allotment when date",
   "text": "Date of inception/allotment of quant Flexi Cap Fund: 17 October 2008.",
+  "values": {
+   "inception": "17 October 2008"
+  },
   "page": 37,
   "source": "factsheet",
   "fact": true
@@ -51,6 +69,9 @@ export default [
   "id": "turnover",
   "keywords": "portfolio turnover ratio",
   "text": "Portfolio turnover ratio (annualized) of quant Flexi Cap Fund: equity turnover 0.65.",
+  "values": {
+   "turnover": "0.65"
+  },
   "page": 37,
   "source": "factsheet",
   "fact": true
@@ -59,6 +80,9 @@ export default [
   "id": "volatility",
   "keywords": "standard deviation beta volatility volatile",
   "text": "quant Flexi Cap Fund: standard deviation 19.19%, beta (NAV based) 1.03.",
+  "values": {
+   "volatility": "standard deviation 19.19%, beta (NAV based) 1.03"
+  },
   "page": 38,
   "source": "factsheet",
   "fact": true
@@ -67,6 +91,9 @@ export default [
   "id": "objective",
   "keywords": "objective aim goal purpose",
   "text": "quant Flexi Cap Fund: The primary investment objective of the scheme is to generate consistent returns by investing in a portfolio of Large Cap, Mid Cap and Small Cap companies.",
+  "values": {
+   "objective": "The primary investment objective of the scheme is to generate consistent returns by investing in a portfolio of Large Cap, Mid Cap and Small Cap companies."
+  },
   "page": 3,
   "source": "sidFlexi",
   "fact": true

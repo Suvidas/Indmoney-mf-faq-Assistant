@@ -73,14 +73,16 @@ export default function MoneySutra({ funds }) {
       return;
     }
 
-    setEntries((all) => [...all, { id, question: chosen ? chosen.label : question }]);
+    const last = entries.at(-1);
+    const previous = last?.reply?.kind === "choose" ? last.asked : undefined; // lets "all of them" complete it
+    setEntries((all) => [...all, { id, asked: question, question: chosen ? chosen.label : question }]);
     setBusy(true);
     let reply;
     try {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, viewing: fund?.id, chosen: chosen?.fund }),
+        body: JSON.stringify({ question, viewing: fund?.id, chosen: chosen?.fund, previous }),
       });
       reply = await response.json();
       if (!response.ok) reply = { kind: "error", text: reply.error };
@@ -143,6 +145,17 @@ function Reply({ reply, onAsk, busy }) {
     <>
       <div className={`bubble ${reply.kind}`}>
         <p>{reply.text}</p>
+        {reply.items && (
+          <dl className="facts">
+            {reply.items.map((item) => (
+              <div key={item.fund}>
+                <dt>{item.fund}</dt>
+                <dd>{item.value}</dd>
+                {item.links.map((l) => <dd className="source" key={l.title}>Source: <a href={l.url} target="_blank" rel="noreferrer">{l.title}</a></dd>)}
+              </div>
+            ))}
+          </dl>
+        )}
         {reply.link && <p className="source">Source: <a href={reply.link.url} target="_blank" rel="noreferrer">{reply.link.title}</a></p>}
         {reply.updated && <p className="source">Last updated from sources: {reply.updated}</p>}
         {reply.note && <p className="note">{reply.note}</p>}

@@ -6,5 +6,6 @@ export async function POST(request) {
   if (!question || question.length > 300) {
     return Response.json({ error: "Ask a question of up to 300 characters." }, { status: 400 });
   }
-  return Response.json(await answer(question, { viewing: body.viewing, chosen: body.chosen }), { headers: { "Cache-Control": "no-store" } });
+  const previous = typeof body.previous === "string" ? body.previous.slice(0, 300) : undefined;
+  return Response.json(await answer(question, { viewing: body.viewing, chosen: body.chosen, previous }), { headers: { "Cache-Control": "no-store" } });
 }

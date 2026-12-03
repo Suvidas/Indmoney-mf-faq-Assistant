@@ -126,6 +126,11 @@ button:disabled { cursor: default; opacity: 0.5; }
 .bubble.blocked { background: #fdeceb; color: #9c1712; font-weight: 600; }
 .bubble.error { color: #9c1712; }
 .bubble > p + p { margin-top: 0.5rem; }
+.bubble > .facts { margin: 0.5rem 0; }
+.facts > div { padding: 0.45rem 0; border-top: 1px solid var(--line); }
+.facts dt { color: var(--soft); font-size: 0.9375rem; }
+.facts dd { font-weight: 600; }
+.facts .source { font-weight: 400; }
 .source, .note { color: var(--soft); font-size: 0.875rem; }
 .source a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em; }
 .options { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }

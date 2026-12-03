@@ -3,6 +3,9 @@ export default [
   "id": "managers",
   "keywords": "who manages manager managing handles runs",
   "text": "quant Large Cap Fund is managed by Sandeep Tandon (since 10 August 2022), Jignesh Shah (since 20 February 2026), Sameer Kate (since 06 March 2025), Sanjeev Sharma (since 10 August 2022), Ankit Pande (since 10 August 2022), Yug Tibrewal (since 06 March 2025), Varun Pattani (since 19 February 2025), Ayusha Kumbhat (since 19 February 2025).",
+  "values": {
+   "managers": "Sandeep Tandon, Jignesh Shah, Sameer Kate, Sanjeev Sharma, Ankit Pande, Yug Tibrewal, Varun Pattani, Ayusha Kumbhat"
+  },
   "page": 49,
   "source": "factsheet",
   "fact": true
@@ -11,6 +14,9 @@ export default [
   "id": "experience",
   "keywords": "manager experience experienced years",
   "text": "Total experience of the fund managers of quant Large Cap Fund: Sandeep Tandon 33 Years, Jignesh Shah 33 Years, Sameer Kate 31 Years, Sanjeev Sharma 21 Years, Ankit Pande 16 Years, Yug Tibrewal 8 Years, Varun Pattani 5 Years, Ayusha Kumbhat 3 Years.",
+  "values": {
+   "experience": "Sandeep Tandon 33 Years, Jignesh Shah 33 Years, Sameer Kate 31 Years, Sanjeev Sharma 21 Years, Ankit Pande 16 Years, Yug Tibrewal 8 Years, Varun Pattani 5 Years, Ayusha Kumbhat 3 Years"
+  },
   "page": 49,
   "source": "factsheet",
   "fact": true
@@ -19,6 +25,9 @@ export default [
   "id": "holdings",
   "keywords": "holdings holds stocks shares companies top 10 biggest largest",
   "text": "Top 10 holdings of quant Large Cap Fund, as % of net assets: Jio Platforms Limited 9.29, Itc Ltd 9.25, Icici Prudential Amc Ltd 8.39, Reliance Industries Ltd 8.28, Adani Energy Solution Ltd 8.03, Tata Consultancy Serv Lt 7.83, Adani Green Energy Ltd 7.68, Adani Enterprises Limited 6.74, Divi S Laboratories Ltd 6.64, Bajaj Finance Limited 4.89.",
+  "values": {
+   "holdings": "Jio Platforms Limited 9.29, Itc Ltd 9.25, Icici Prudential Amc Ltd 8.39, Reliance Industries Ltd 8.28, Adani Energy Solution Ltd 8.03, Tata Consultancy Serv Lt 7.83, Adani Green Energy Ltd 7.68, Adani Enterprises Limited 6.74, Divi S Laboratories Ltd 6.64, Bajaj Finance Limited 4.89"
+  },
   "page": 49,
   "source": "factsheet",
   "fact": true
@@ -27,6 +36,9 @@ export default [
   "id": "aum",
   "keywords": "aum size assets under management how big corpus fund size",
   "text": "The AUM of quant Large Cap Fund is Rs. 4,037.69 Cr as on 30 November 2026.",
+  "values": {
+   "aum": "Rs. 4,037.69 Cr"
+  },
   "page": 49,
   "source": "factsheet",
   "fact": true
@@ -35,6 +47,9 @@ export default [
   "id": "nav",
   "keywords": "nav price net asset value unit",
   "text": "The NAV of quant Large Cap Fund (Direct Growth) is 17.06 as on 30 November 2026.",
+  "values": {
+   "nav": "17.06"
+  },
   "page": 49,
   "source": "factsheet",
   "fact": true
@@ -43,6 +58,9 @@ export default [
   "id": "inception",
   "keywords": "inception launched launch start started old allotment when date",
   "text": "Date of inception/allotment of quant Large Cap Fund: 11 August 2022.",
+  "values": {
+   "inception": "11 August 2022"
+  },
   "page": 49,
   "source": "factsheet",
   "fact": true
@@ -51,6 +69,9 @@ export default [
   "id": "turnover",
   "keywords": "portfolio turnover ratio",
   "text": "Portfolio turnover ratio (annualized) of quant Large Cap Fund: equity turnover 1.89.",
+  "values": {
+   "turnover": "1.89"
+  },
   "page": 49,
   "source": "factsheet",
   "fact": true
@@ -59,6 +80,9 @@ export default [
   "id": "volatility",
   "keywords": "standard deviation beta volatility volatile",
   "text": "quant Large Cap Fund: standard deviation 17.45%, beta (NAV based) 0.95.",
+  "values": {
+   "volatility": "standard deviation 17.45%, beta (NAV based) 0.95"
+  },
   "page": 50,
   "source": "factsheet",
   "fact": true
@@ -67,6 +91,9 @@ export default [
   "id": "objective",
   "keywords": "objective aim goal purpose",
   "text": "quant Large Cap Fund: The primary investment objective of the scheme is to seek to generate consistent returns by investing in equity and equity related instruments falling under the category of large cap companies.",
+  "values": {
+   "objective": "The primary investment objective of the scheme is to seek to generate consistent returns by investing in equity and equity related instruments falling under the category of large cap companies."
+  },
   "page": 4,
   "source": "sidLarge",
   "fact": true

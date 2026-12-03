@@ -3,6 +3,9 @@ export default [
   "id": "managers",
   "keywords": "who manages manager managing handles runs",
   "text": "quant ELSS Tax Saver Fund is managed by Sandeep Tandon (since 03 February 2025), Sameer Kate (since 06 March 2025), Sanjeev Sharma (since 02 June 2022), Ankit Pande (since 10 May 2020), Yug Tibrewal (since 06 March 2025), Varun Pattani (since 03 February 2025), Ayusha Kumbhat (since 19 February 2025).",
+  "values": {
+   "managers": "Sandeep Tandon, Sameer Kate, Sanjeev Sharma, Ankit Pande, Yug Tibrewal, Varun Pattani, Ayusha Kumbhat"
+  },
   "page": 33,
   "source": "factsheet",
   "fact": true
@@ -11,6 +14,9 @@ export default [
   "id": "experience",
   "keywords": "manager experience experienced years",
   "text": "Total experience of the fund managers of quant ELSS Tax Saver Fund: Sandeep Tandon 33 Years, Sameer Kate 31 Years, Sanjeev Sharma 21 Years, Ankit Pande 16 Years, Yug Tibrewal 8 Years, Varun Pattani 5 Years, Ayusha Kumbhat 3 Years.",
+  "values": {
+   "experience": "Sandeep Tandon 33 Years, Sameer Kate 31 Years, Sanjeev Sharma 21 Years, Ankit Pande 16 Years, Yug Tibrewal 8 Years, Varun Pattani 5 Years, Ayusha Kumbhat 3 Years"
+  },
   "page": 33,
   "source": "factsheet",
   "fact": true
@@ -19,6 +25,9 @@ export default [
   "id": "holdings",
   "keywords": "holdings holds stocks shares companies top 10 biggest largest",
   "text": "Top 10 holdings of quant ELSS Tax Saver Fund, as % of net assets: Samvrdhna Mthrsn Intl Ltd 9.54, Aurobindo Pharma Ltd 9.07, Adani Power Ltd 8.62, Divi S Laboratories Ltd 7.61, Icici Prudential Amc Ltd 7.12, Bharti Airtel Limited 5.32, Lg Electronics India Ltd 4.80, Adani Green Energy Ltd 4.59, Itc Ltd 4.13, Adani Energy Solution Ltd 3.82.",
+  "values": {
+   "holdings": "Samvrdhna Mthrsn Intl Ltd 9.54, Aurobindo Pharma Ltd 9.07, Adani Power Ltd 8.62, Divi S Laboratories Ltd 7.61, Icici Prudential Amc Ltd 7.12, Bharti Airtel Limited 5.32, Lg Electronics India Ltd 4.80, Adani Green Energy Ltd 4.59, Itc Ltd 4.13, Adani Energy Solution Ltd 3.82"
+  },
   "page": 33,
   "source": "factsheet",
   "fact": true
@@ -27,6 +36,9 @@ export default [
   "id": "aum",
   "keywords": "aum size assets under management how big corpus fund size",
   "text": "The AUM of quant ELSS Tax Saver Fund is Rs. 13,628.12 Cr as on 30 November 2026.",
+  "values": {
+   "aum": "Rs. 13,628.12 Cr"
+  },
   "page": 33,
   "source": "factsheet",
   "fact": true
@@ -35,6 +47,9 @@ export default [
   "id": "nav",
   "keywords": "nav price net asset value unit",
   "text": "The NAV of quant ELSS Tax Saver Fund (Direct Growth) is 473.09 as on 30 November 2026.",
+  "values": {
+   "nav": "473.09"
+  },
   "page": 33,
   "source": "factsheet",
   "fact": true
@@ -43,6 +58,9 @@ export default [
   "id": "inception",
   "keywords": "inception launched launch start started old allotment when date",
   "text": "Date of inception/allotment of quant ELSS Tax Saver Fund: 13 April 2000.",
+  "values": {
+   "inception": "13 April 2000"
+  },
   "page": 33,
   "source": "factsheet",
   "fact": true
@@ -51,6 +69,9 @@ export default [
   "id": "turnover",
   "keywords": "portfolio turnover ratio",
   "text": "Portfolio turnover ratio (annualized) of quant ELSS Tax Saver Fund: equity turnover 1.13.",
+  "values": {
+   "turnover": "1.13"
+  },
   "page": 33,
   "source": "factsheet",
   "fact": true
@@ -59,6 +80,9 @@ export default [
   "id": "volatility",
   "keywords": "standard deviation beta volatility volatile",
   "text": "quant ELSS Tax Saver Fund: standard deviation 17.89%, beta (NAV based) 0.98.",
+  "values": {
+   "volatility": "standard deviation 17.89%, beta (NAV based) 0.98"
+  },
   "page": 34,
   "source": "factsheet",
   "fact": true
@@ -67,6 +91,9 @@ export default [
   "id": "objective",
   "keywords": "objective aim goal purpose",
   "text": "quant ELSS Tax Saver Fund: The primary investment objective of the Scheme is to generate capital appreciation by investing predominantly in a well diversified portfolio of Equity Shares with growth potential.",
+  "values": {
+   "objective": "The primary investment objective of the Scheme is to generate capital appreciation by investing predominantly in a well diversified portfolio of Equity Shares with growth potential."
+  },
   "page": 4,
   "source": "sidElss",
   "fact": true

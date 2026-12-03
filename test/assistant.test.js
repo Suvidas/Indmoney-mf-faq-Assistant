@@ -94,7 +94,7 @@ test("returns, advice and outside questions are refused", async () => {
 test("asks which fund when none is named", async () => {
   const r = await ask("What is the exit load?");
   assert.equal(r.kind, "choose");
-  assert.equal(r.options.length, 5);
+  assert.equal(r.options.length, 6);
   assert.equal(r.note, NOTE);
   assert.ok(r.link.url.startsWith("https://"));
   for (const o of r.options) assert.equal((await answer(o.question, { chosen: o.fund, ai: noAI })).kind, "answer", o.question);
@@ -112,7 +112,7 @@ test("on a fund's page, unnamed questions are about that fund", async () => {
     assert.ok(r.text.includes(expected), q + " -> " + r.text);
   }
   for (const [q, kind] of [
-    ["ER of HDFC fund", "outside"], ["expense ratio of infrastructure fund", "outside"], ["ER of Samco fund", "choose"], ["ER of all funds", "choose"],
+    ["ER of HDFC fund", "outside"], ["expense ratio of infrastructure fund", "outside"], ["ER of Samco fund", "choose"], ["ER of all funds", "answer"],
     ["Who is the fund manager?", "answer"], ["What is the fund size?", "answer"], ["Does it hold ICICI?", "answer"], ["zebra crossing colour", "unknown"], ["Should I buy this?", "advice"], ["What returns did it give?", "returns"],
   ]) assert.equal((await ask(q, "quant-large-cap")).kind, kind, q);
   assert.equal((await ask("What is the ER?", "not-a-fund")).kind, "choose");
@@ -135,13 +135,44 @@ test("the master sends each question to the right expert, who sees only its own 
       for (const other of FUNDS.filter((f) => f.name !== expert)) assert.ok(!prompt.includes("(" + other.name + " SID)"), q + " saw " + other.name);
     }
   }
-  assert.equal((await consulted("ER of small cap and mid cap")).length, 2);
+  assert.equal((await consulted("Can NRIs invest in the small cap and mid cap funds?")).length, 2);
 });
 
 test("two funds in one question get one combined answer", async () => {
   const r = await ask("ER of small cap and mid cap");
   assert.equal(r.kind, "answer");
-  assert.ok(r.text.includes("0.94%") && r.text.includes("1.17%") && countSentences(r.text) <= 3);
+  assert.deepEqual(r.items.map((i) => i.value), ["0.94%", "1.17%"]);
+  assert.ok(r.link.url.includes("Factsheet"));
+});
+
+test("one detail of every fund comes back in one message", async () => {
+  const ER = ["1.50%", "1.12%", "1.29%", "0.94%", "1.17%"];
+  for (const q of ["I want expense ratio of all five of these", "expense ratio of all funds", "ER of every funds", "show me each fund's expense ratio", "which fund has the lowest expense ratio", "compare expense ratio", "give me the ER of all 5"]) {
+    for (const viewing of [undefined, "quant-large-cap"]) {
+      const r = await ask(q, viewing);
+      assert.deepEqual(r.items?.map((i) => i.value), ER, q);
+      assert.ok(r.link && r.updated && r.note, q);
+    }
+  }
+  for (const [q, value] of [["fund managers of all funds", "Sandeep Tandon"], ["who manages all five funds", "Sandeep Tandon"], ["when were all the funds launched", "2022"], ["riskometer of all funds", "very high"], ["AUM of all funds", "Cr"], ["exit load of all the funds", "1% within"], ["minimum SIP of all funds", "₹"], ["benchmark of every fund", "TRI"]]) {
+    const r = await ask(q);
+    assert.equal(r.items.length, 5, q);
+    assert.ok(r.items.some((i) => i.value.includes(value)), q);
+  }
+  // Facts from five different documents each carry their own source.
+  const lockin = await ask("lock-in period of all funds");
+  assert.equal(lockin.items[2].value, "3 Years");
+  assert.ok(lockin.items.every((i) => i.links.length === 1));
+  assert.equal((await ask("returns of all funds")).kind, "returns");
+  assert.equal((await ask("Who are all the fund managers?", "quant-large-cap")).items, undefined);
+});
+
+test("a short reply completes the question that led to 'Which fund?'", async () => {
+  const reply = (q, options) => answer(q, { ...options, previous: "What is the ER?", ai: noAI });
+  for (const q of ["all", "all of them", "all five", "all five funds"]) assert.equal((await reply(q)).items?.length, 5, q);
+  assert.ok((await reply("small cap")).text.includes("0.94%"));
+  assert.ok((await reply("exit load of mid cap")).text.includes("exit load"));
+  assert.equal((await answer("What is the ER?", { chosen: "all", ai: noAI })).items.length, 5);
 });
 
 test("when no fund is clear, the master asks the AI and then follows it", async () => {

@@ -3,6 +3,9 @@ export default [
   "id": "managers",
   "keywords": "who manages manager managing handles runs",
   "text": "quant Mid Cap Fund is managed by Sandeep Tandon (since 03 February 2025), Sameer Kate (since 06 March 2025), Sanjeev Sharma (since 03 October 2019), Ankit Pande (since 10 May 2023), Yug Tibrewal (since 06 March 2025), Varun Pattani (since 03 February 2025), Ayusha Kumbhat (since 19 February 2025).",
+  "values": {
+   "managers": "Sandeep Tandon, Sameer Kate, Sanjeev Sharma, Ankit Pande, Yug Tibrewal, Varun Pattani, Ayusha Kumbhat"
+  },
   "page": 41,
   "source": "factsheet",
   "fact": true
@@ -11,6 +14,9 @@ export default [
   "id": "experience",
   "keywords": "manager experience experienced years",
   "text": "Total experience of the fund managers of quant Mid Cap Fund: Sandeep Tandon 33 Years, Sameer Kate 31 Years, Sanjeev Sharma 21 Years, Ankit Pande 16 Years, Yug Tibrewal 8 Years, Varun Pattani 5 Years, Ayusha Kumbhat 3 Years.",
+  "values": {
+   "experience": "Sandeep Tandon 33 Years, Sameer Kate 31 Years, Sanjeev Sharma 21 Years, Ankit Pande 16 Years, Yug Tibrewal 8 Years, Varun Pattani 5 Years, Ayusha Kumbhat 3 Years"
+  },
   "page": 41,
   "source": "factsheet",
   "fact": true
@@ -19,6 +25,9 @@ export default [
   "id": "holdings",
   "keywords": "holdings holds stocks shares companies top 10 biggest largest",
   "text": "Top 10 holdings of quant Mid Cap Fund, as % of net assets: Aurobindo Pharma Ltd 9.90, Tata Communications Ltd 8.95, Lloyds Metals N Energy L 7.33, Indus Towers Limited 6.10, Reliance Industries Ltd 5.87, Irb Infra Dev Ltd. 5.57, Bhel 5.25, Lg Electronics India Ltd 5.19, Sona Blw Precision Frgs L 4.64, Premier Energies Limited 4.40.",
+  "values": {
+   "holdings": "Aurobindo Pharma Ltd 9.90, Tata Communications Ltd 8.95, Lloyds Metals N Energy L 7.33, Indus Towers Limited 6.10, Reliance Industries Ltd 5.87, Irb Infra Dev Ltd. 5.57, Bhel 5.25, Lg Electronics India Ltd 5.19, Sona Blw Precision Frgs L 4.64, Premier Energies Limited 4.40"
+  },
   "page": 41,
   "source": "factsheet",
   "fact": true
@@ -27,6 +36,9 @@ export default [
   "id": "aum",
   "keywords": "aum size assets under management how big corpus fund size",
   "text": "The AUM of quant Mid Cap Fund is Rs. 7,669.78 Cr as on 30 November 2026.",
+  "values": {
+   "aum": "Rs. 7,669.78 Cr"
+  },
   "page": 41,
   "source": "factsheet",
   "fact": true
@@ -35,6 +47,9 @@ export default [
   "id": "nav",
   "keywords": "nav price net asset value unit",
   "text": "The NAV of quant Mid Cap Fund (Direct Growth) is 244.08 as on 30 November 2026.",
+  "values": {
+   "nav": "244.08"
+  },
   "page": 41,
   "source": "factsheet",
   "fact": true
@@ -43,6 +58,9 @@ export default [
   "id": "inception",
   "keywords": "inception launched launch start started old allotment when date",
   "text": "Date of inception/allotment of quant Mid Cap Fund: 20 March 2001.",
+  "values": {
+   "inception": "20 March 2001"
+  },
   "page": 41,
   "source": "factsheet",
   "fact": true
@@ -51,6 +69,9 @@ export default [
   "id": "turnover",
   "keywords": "portfolio turnover ratio",
   "text": "Portfolio turnover ratio (annualized) of quant Mid Cap Fund: equity turnover 0.71.",
+  "values": {
+   "turnover": "0.71"
+  },
   "page": 41,
   "source": "factsheet",
   "fact": true
@@ -59,6 +80,9 @@ export default [
   "id": "volatility",
   "keywords": "standard deviation beta volatility volatile",
   "text": "quant Mid Cap Fund: standard deviation 17.52%, beta (NAV based) 0.83.",
+  "values": {
+   "volatility": "standard deviation 17.52%, beta (NAV based) 0.83"
+  },
   "page": 42,
   "source": "factsheet",
   "fact": true
@@ -67,6 +91,9 @@ export default [
   "id": "objective",
   "keywords": "objective aim goal purpose",
   "text": "quant Mid Cap Fund: The primary investment objective of the scheme is to generate capital appreciation & provide long-term growth opportunities by investing in a portfolio of Mid Cap companies.",
+  "values": {
+   "objective": "The primary investment objective of the scheme is to generate capital appreciation & provide long-term growth opportunities by investing in a portfolio of Mid Cap companies."
+  },
   "page": 4,
   "source": "sidMid",
   "fact": true

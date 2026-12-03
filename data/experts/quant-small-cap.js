@@ -3,6 +3,9 @@ export default [
   "id": "managers",
   "keywords": "who manages manager managing handles runs",
   "text": "quant Small Cap Fund is managed by Sandeep Tandon (since 03 February 2025), Sameer Kate (since 06 March 2025), Sanjeev Sharma (since 03 October 2019), Ankit Pande (since 10 May 2020), Yug Tibrewal (since 06 March 2025), Varun Pattani (since 03 February 2025), Ayusha Kumbhat (since 19 February 2025).",
+  "values": {
+   "managers": "Sandeep Tandon, Sameer Kate, Sanjeev Sharma, Ankit Pande, Yug Tibrewal, Varun Pattani, Ayusha Kumbhat"
+  },
   "page": 29,
   "source": "factsheet",
   "fact": true
@@ -11,6 +14,9 @@ export default [
   "id": "experience",
   "keywords": "manager experience experienced years",
   "text": "Total experience of the fund managers of quant Small Cap Fund: Sandeep Tandon 33 Years, Sameer Kate 31 Years, Sanjeev Sharma 21 Years, Ankit Pande 16 Years, Yug Tibrewal 8 Years, Varun Pattani 5 Years, Ayusha Kumbhat 3 Years.",
+  "values": {
+   "experience": "Sandeep Tandon 33 Years, Sameer Kate 31 Years, Sanjeev Sharma 21 Years, Ankit Pande 16 Years, Yug Tibrewal 8 Years, Varun Pattani 5 Years, Ayusha Kumbhat 3 Years"
+  },
   "page": 29,
   "source": "factsheet",
   "fact": true
@@ -19,6 +25,9 @@ export default [
   "id": "holdings",
   "keywords": "holdings holds stocks shares companies top 10 biggest largest",
   "text": "Top 10 holdings of quant Small Cap Fund, as % of net assets: Aegis Logistics Limited 5.31, Hfcl Limited 4.90, Rbl Bank Limited 4.71, Nipponamc - Netfsilver 4.52, Adani Enterprises Limited 4.00, Adani Power Ltd 3.66, Sona Blw Precision Frgs L 3.47, Jio Platforms Limited 2.87, Sun Tv Network Limited 2.67, Adani Green Energy Ltd 2.63.",
+  "values": {
+   "holdings": "Aegis Logistics Limited 5.31, Hfcl Limited 4.90, Rbl Bank Limited 4.71, Nipponamc - Netfsilver 4.52, Adani Enterprises Limited 4.00, Adani Power Ltd 3.66, Sona Blw Precision Frgs L 3.47, Jio Platforms Limited 2.87, Sun Tv Network Limited 2.67, Adani Green Energy Ltd 2.63"
+  },
   "page": 29,
   "source": "factsheet",
   "fact": true
@@ -27,6 +36,9 @@ export default [
   "id": "aum",
   "keywords": "aum size assets under management how big corpus fund size",
   "text": "The AUM of quant Small Cap Fund is Rs. 35,265.52 Cr as on 30 November 2026.",
+  "values": {
+   "aum": "Rs. 35,265.52 Cr"
+  },
   "page": 29,
   "source": "factsheet",
   "fact": true
@@ -35,6 +47,9 @@ export default [
   "id": "nav",
   "keywords": "nav price net asset value unit",
   "text": "The NAV of quant Small Cap Fund (Direct Growth) is 309.04 as on 30 November 2026.",
+  "values": {
+   "nav": "309.04"
+  },
   "page": 29,
   "source": "factsheet",
   "fact": true
@@ -43,6 +58,9 @@ export default [
   "id": "inception",
   "keywords": "inception launched launch start started old allotment when date",
   "text": "Date of inception/allotment of quant Small Cap Fund: 29 October 1996.",
+  "values": {
+   "inception": "29 October 1996"
+  },
   "page": 29,
   "source": "factsheet",
   "fact": true
@@ -51,6 +69,9 @@ export default [
   "id": "turnover",
   "keywords": "portfolio turnover ratio",
   "text": "Portfolio turnover ratio (annualized) of quant Small Cap Fund: equity turnover 0.39.",
+  "values": {
+   "turnover": "0.39"
+  },
   "page": 29,
   "source": "factsheet",
   "fact": true
@@ -59,6 +80,9 @@ export default [
   "id": "volatility",
   "keywords": "standard deviation beta volatility volatile",
   "text": "quant Small Cap Fund: standard deviation 19.85%, beta (NAV based) 0.86.",
+  "values": {
+   "volatility": "standard deviation 19.85%, beta (NAV based) 0.86"
+  },
   "page": 30,
   "source": "factsheet",
   "fact": true
@@ -67,6 +91,9 @@ export default [
   "id": "objective",
   "keywords": "objective aim goal purpose",
   "text": "quant Small Cap Fund: The primary investment objective of the scheme is to generate capital appreciation & provide long-term growth opportunities by investing in a portfolio of Small Cap companies.",
+  "values": {
+   "objective": "The primary investment objective of the scheme is to generate capital appreciation & provide long-term growth opportunities by investing in a portfolio of Small Cap companies."
+  },
   "page": 4,
   "source": "sidSmall",
   "fact": true

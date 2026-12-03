@@ -30,16 +30,18 @@ function factsheetFacts(fund, pages) {
   if (must(first, /Direct Plan \(%\): ([\d.]+)/, "expense ratio") + "%" !== fund.expense) throw new Error(`${fund.name}: expense ratio changed, update data/funds.js`);
 
   const date = must(first, /\nAUM \((.+?)\):/, "date");
-  const fact = (id, keywords, text, on = page) => ({ id, keywords, text, page: on, source: fund.sources.factsheet, fact: true });
+  // value: the bare fact. sentence: the same fact as a full sentence.
+  const fact = (id, keywords, value, sentence, on = page) => ({ id, keywords, text: sentence(value), values: { [id]: value }, page: on, source: fund.sources.factsheet, fact: true });
+  const list = (rows) => rows.join(", ");
   return [
-    fact("managers", "who manages manager managing handles runs", `${fund.name} is managed by ${managers.map(([, name, , since]) => `${name} (since ${since})`).join(", ")}.`),
-    fact("experience", "manager experience experienced years", `Total experience of the fund managers of ${fund.name}: ${managers.map(([, name, years]) => `${name} ${years}`).join(", ")}.`),
-    fact("holdings", "holdings holds stocks shares companies top 10 biggest largest", `Top 10 holdings of ${fund.name}, as % of net assets: ${holdings.map(([, name, share]) => `${name} ${share}`).join(", ")}.`),
-    fact("aum", "aum size assets under management how big corpus fund size", `The AUM of ${fund.name} is ${must(first, /\nAUM \([^)]*\): (.+)/, "AUM")} as on ${date}.`),
-    fact("nav", "nav price net asset value unit", `The NAV of ${fund.name} (Direct Growth) is ${must(first, /Direct Growth ([\d.]+)/, "NAV")} as on ${date}.`),
-    fact("inception", "inception launched launch start started old allotment when date", `Date of inception/allotment of ${fund.name}: ${must(first, /Allotment: (.+)/, "inception")}.`),
-    fact("turnover", "portfolio turnover ratio", `Portfolio turnover ratio (annualized) of ${fund.name}: equity turnover ${must(first, /Equity Turnover: ([\d.]+)/, "turnover")}.`),
-    fact("volatility", "standard deviation beta volatility volatile", `${fund.name}: standard deviation ${must(second, /Standard Deviation \(%\) ([\d.]+)/, "deviation")}%, beta (NAV based) ${must(second, /Beta \(NAV Based\) ([\d.]+)/, "beta")}.`, page + 1),
+    fact("managers", "who manages manager managing handles runs", list(managers.map(([, name]) => name)), () => `${fund.name} is managed by ${list(managers.map(([, name, , since]) => `${name} (since ${since})`))}.`),
+    fact("experience", "manager experience experienced years", list(managers.map(([, name, years]) => `${name} ${years}`)), (v) => `Total experience of the fund managers of ${fund.name}: ${v}.`),
+    fact("holdings", "holdings holds stocks shares companies top 10 biggest largest", list(holdings.map(([, name, share]) => `${name} ${share}`)), (v) => `Top 10 holdings of ${fund.name}, as % of net assets: ${v}.`),
+    fact("aum", "aum size assets under management how big corpus fund size", must(first, /\nAUM \([^)]*\): (.+)/, "AUM"), (v) => `The AUM of ${fund.name} is ${v} as on ${date}.`),
+    fact("nav", "nav price net asset value unit", must(first, /Direct Growth ([\d.]+)/, "NAV"), (v) => `The NAV of ${fund.name} (Direct Growth) is ${v} as on ${date}.`),
+    fact("inception", "inception launched launch start started old allotment when date", must(first, /Allotment: (.+)/, "inception"), (v) => `Date of inception/allotment of ${fund.name}: ${v}.`),
+    fact("turnover", "portfolio turnover ratio", must(first, /Equity Turnover: ([\d.]+)/, "turnover"), (v) => `Portfolio turnover ratio (annualized) of ${fund.name}: equity turnover ${v}.`),
+    fact("volatility", "standard deviation beta volatility volatile", `standard deviation ${must(second, /Standard Deviation \(%\) ([\d.]+)/, "deviation")}%, beta (NAV based) ${must(second, /Beta \(NAV Based\) ([\d.]+)/, "beta")}`, (v) => `${fund.name}: ${v}.`, page + 1),
   ];
 }
 
@@ -86,7 +88,7 @@ for (const fund of FUNDS) {
   const objective = must(sid.join(" "), /(The (?:primary )?investment objective of the scheme is to[^.]{40,}\.)/i, "objective");
   const knowledge = [
     ...factsheetFacts(fund, sheet),
-    { id: "objective", keywords: "objective aim goal purpose", text: `${fund.name}: ${objective}`, page: fund.pages.sid, source: fund.sources.sid, fact: true },
+    { id: "objective", keywords: "objective aim goal purpose", text: `${fund.name}: ${objective}`, values: { objective }, page: fund.pages.sid, source: fund.sources.sid, fact: true },
     ...sidPieces(fund, sid),
   ];
   writeFileSync(`data/experts/${fund.id}.js`, `export default ${JSON.stringify(knowledge, null, 1)};\n`);
