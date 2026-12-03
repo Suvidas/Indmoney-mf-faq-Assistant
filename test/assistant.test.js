@@ -114,6 +114,7 @@ test("an AI reply with a wrong number, too many sentences or a link is rejected"
   const passages = PASSAGES.filter((p) => p.id === "quant-small-cap-expense");
   const reply = (text) => checkReply({ type: "answer", passage: "quant-small-cap-expense", answer: text }, passages);
   assert.ok(reply("The expense ratio is 0.94%."));
+  assert.equal(reply("It is 0.94 percent.").answer, "It is 0.94%.");
   assert.equal(reply("The expense ratio is 0.95%."), null);
   assert.equal(reply("It is 0.94%. One. Two. Three."), null);
   assert.equal(reply("See https://example.com"), null);

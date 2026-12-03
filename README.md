@@ -4,7 +4,7 @@ Money Sutra is a facts-only mutual fund chatbot, shown inside a prototype of the
 
 This is a student project for the NextLeap PM Fellowship. It is not the official INDmoney app and is not affiliated with INDmoney or quant Mutual Fund.
 
-**Live prototype:** not deployed yet.
+**Live prototype:** https://indmoney-mf-faq-assistant-ebon.vercel.app
 
 ## Scope
 
