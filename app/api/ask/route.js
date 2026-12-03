@@ -1,4 +1,4 @@
-import { answer } from "../../../lib/answer.js";
+import { answer } from "../../../lib/master.js";
 
 export async function POST(request) {
   const body = await request.json().catch(() => null);
@@ -6,5 +6,5 @@ export async function POST(request) {
   if (!question || question.length > 300) {
     return Response.json({ error: "Ask a question of up to 300 characters." }, { status: 400 });
   }
-  return Response.json(await answer(question, { viewing: body.viewing }), { headers: { "Cache-Control": "no-store" } });
+  return Response.json(await answer(question, { viewing: body.viewing, chosen: body.chosen }), { headers: { "Cache-Control": "no-store" } });
 }

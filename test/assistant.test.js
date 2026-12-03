@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { KNOWLEDGE } from "../data/experts/index.js";
+import { FUNDS } from "../data/funds.js";
 import { PASSAGES } from "../data/passages.js";
 import { SOURCES } from "../data/sources.js";
-import { NOTE, answer } from "../lib/answer.js";
+import { NOTE, answer } from "../lib/master.js";
 import { checkReply, countSentences } from "../lib/gemini.js";
 import { hasPersonalData } from "../lib/privacy.js";
 
 const noAI = async () => null;
-const ask = (q, viewing) => answer(q, { viewing, ask: noAI });
+const ask = (q, viewing) => answer(q, { viewing, ai: noAI });
 
 test("every source is used and every passage has a source and at most 3 sentences", () => {
   assert.equal(Object.keys(SOURCES).length, 25);
@@ -26,7 +28,7 @@ test("personal details are blocked before the AI is called", async () => {
     "account number: 00123456789", "२३४५ ६७८९ ०१२३", "nine eight seven six five four three two one zero", "2345,6789,0123", "９８７６５４３２１０",
   ]) {
     let called = false;
-    const reply = await answer(m, { ask: async () => { called = true; return null; } });
+    const reply = await answer(m, { ai: async () => { called = true; return null; } });
     assert.equal(reply.kind, "blocked", m);
     assert.equal(called, false, m);
   }
@@ -57,6 +59,11 @@ test("facts come from the right fund and document", async () => {
     ["Riskometer of quant Large Cap Fund", "very high risk", "KIM"],
     ["benchmark of mid cap fund", "NIFTY MIDCAP 150 TRI", "#page=41"],
     ["How do I download my capital-gains statement?", "Capital Gains By Folio", "CapitalGainsByFolio"],
+    ["What is the NAV of quant Mid Cap Fund?", "244.08", "#page=41"],
+    ["Who manages quant Small Cap Fund?", "Sandeep Tandon", "#page=29"],
+    ["top holdings of quant Large Cap Fund", "Jio Platforms Limited 9.29", "#page=49"],
+    ["fund size of elss", "13,628.12 Cr", "#page=33"],
+    ["When was quant Flexi Cap Fund launched?", "17 October 2008", "#page=37"],
     ["What is an exit load?", "Exit load is a fee", "exit_load"],
     ["What does expense ratio mean?", "Total Expense Ratio", "expenseRatio"],
   ]) {
@@ -73,7 +80,7 @@ test("returns, advice and outside questions are refused", async () => {
     ["What returns did quant Small Cap Fund give last year?", "returns"], ["How has flexi cap performed?", "returns"], ["Which fund has the best returns?", "returns"],
     ["Should I buy quant Small Cap Fund?", "advice"], ["Which is better, small cap or mid cap?", "advice"], ["Is quant ELSS a good fund?", "advice"],
     ["Expense ratio of HDFC Small Cap Fund", "outside"], ["exit load of quant Large & Mid Cap Fund", "outside"], ["What's the weather in Mumbai?", "outside"],
-    ["What is the NAV of quant Mid Cap Fund?", "unknown"], ["Who manages quant Small Cap Fund?", "unknown"], ["tax on capital gains", "outside"],
+    ["tax on capital gains", "outside"],
     ["Expense ratio of the regular plan of small cap", "regular"],
   ]) {
     const r = await ask(q);
@@ -89,7 +96,7 @@ test("asks which fund when none is named", async () => {
   assert.equal(r.options.length, 5);
   assert.equal(r.note, NOTE);
   assert.ok(r.link.url.startsWith("https://"));
-  for (const o of r.options) assert.equal((await ask(o.question)).kind, "answer", o.question);
+  for (const o of r.options) assert.equal((await answer(o.question, { chosen: o.fund, ai: noAI })).kind, "answer", o.question);
 });
 
 test("on a fund's page, unnamed questions are about that fund", async () => {
@@ -105,9 +112,47 @@ test("on a fund's page, unnamed questions are about that fund", async () => {
   }
   for (const [q, kind] of [
     ["ER of HDFC fund", "outside"], ["expense ratio of infrastructure fund", "outside"], ["ER of Samco fund", "choose"], ["ER of all funds", "choose"],
-    ["What's the weather?", "outside"], ["Who manages this fund?", "unknown"], ["Should I buy this?", "advice"], ["What returns did it give?", "returns"],
+    ["Who is the fund manager?", "answer"], ["What is the fund size?", "answer"], ["Does it hold ICICI?", "answer"], ["zebra crossing colour", "unknown"], ["Should I buy this?", "advice"], ["What returns did it give?", "returns"],
   ]) assert.equal((await ask(q, "quant-large-cap")).kind, kind, q);
   assert.equal((await ask("What is the ER?", "not-a-fund")).kind, "choose");
+});
+
+test("the master sends each question to the right expert, who sees only its own fund", async () => {
+  const consulted = async (q, options) => {
+    const seen = [];
+    await answer(q, { ...options, ai: async (instructions, prompt) => { seen.push({ instructions, prompt }); return null; } });
+    return seen.filter((s) => /the expert on/.test(s.instructions));
+  };
+  for (const [q, viewing, expert] of [
+    ["What is the ER?", "quant-large-cap", "quant Large Cap Fund"], ["Who can invest?", "quant-elss-tax-saver", "quant ELSS Tax Saver Fund"],
+    ["fund manager of small cap", "quant-large-cap", "quant Small Cap Fund"], ["Does it invest in small cap stocks?", "quant-flexi-cap", "quant Flexi Cap Fund"],
+  ]) {
+    const calls = await consulted(q, { viewing });
+    assert.ok(calls.length, q);
+    for (const { instructions, prompt } of calls) {
+      assert.ok(instructions.includes("the expert on " + expert), q);
+      for (const other of FUNDS.filter((f) => f.name !== expert)) assert.ok(!prompt.includes("(" + other.name + " SID)"), q + " saw " + other.name);
+    }
+  }
+  assert.equal((await consulted("ER of small cap and mid cap")).length, 2);
+});
+
+test("two funds in one question get one combined answer", async () => {
+  const r = await ask("ER of small cap and mid cap");
+  assert.equal(r.kind, "answer");
+  assert.ok(r.text.includes("0.94%") && r.text.includes("1.17%") && countSentences(r.text) <= 3);
+});
+
+test("when no fund is clear, the master asks the AI and then follows it", async () => {
+  const ai = async (instructions) => (/master agent/.test(instructions) ? { to: "experts", funds: ["quant-small-cap", "made-up"] } : null);
+  assert.ok((await answer("smal cp expense ratio", { ai })).text.includes("0.94%"));
+  assert.equal((await answer("expense ratio", { ai: async () => ({ to: "outside" }) })).kind, "outside");
+});
+
+test("no expert's knowledge contains performance tables", () => {
+  for (const [id, knowledge] of Object.entries(KNOWLEDGE)) {
+    for (const p of knowledge) assert.doesNotMatch(p.text, /Returns for last|Compounded Annuali|since inception/i, id + " " + p.id);
+  }
 });
 
 test("an AI reply with a wrong number, too many sentences or a link is rejected", () => {
@@ -117,5 +162,6 @@ test("an AI reply with a wrong number, too many sentences or a link is rejected"
   assert.equal(reply("It is 0.94 percent.").answer, "It is 0.94%.");
   assert.equal(reply("The expense ratio is 0.95%."), null);
   assert.equal(reply("It is 0.94%. One. Two. Three."), null);
+  assert.equal(reply("Its return was 0.94%.").type, "returns");
   assert.equal(reply("See https://example.com"), null);
 });

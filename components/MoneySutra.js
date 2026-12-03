@@ -60,7 +60,8 @@ export default function MoneySutra({ funds }) {
   }
   const close = () => window.history.back();
 
-  async function ask(text) {
+  // chosen: the fund tapped after "Which fund are you asking about?"
+  async function ask(text, chosen) {
     const question = text.trim();
     if (!question || busy) return;
     setDraft("");
@@ -72,14 +73,14 @@ export default function MoneySutra({ funds }) {
       return;
     }
 
-    setEntries((all) => [...all, { id, question }]);
+    setEntries((all) => [...all, { id, question: chosen ? chosen.label : question }]);
     setBusy(true);
     let reply;
     try {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, viewing: fund?.id }),
+        body: JSON.stringify({ question, viewing: fund?.id, chosen: chosen?.fund }),
       });
       reply = await response.json();
       if (!response.ok) reply = { kind: "error", text: reply.error };
@@ -149,7 +150,7 @@ function Reply({ reply, onAsk, busy }) {
       {reply.options && (
         <ul className="options">
           {reply.options.map((option) => (
-            <li key={option.label}><button type="button" onClick={() => onAsk(option.question)} disabled={busy}>{option.label}</button></li>
+            <li key={option.label}><button type="button" onClick={() => onAsk(option.question, option.fund ? option : undefined)} disabled={busy}>{option.label}</button></li>
           ))}
         </ul>
       )}

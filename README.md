@@ -17,7 +17,7 @@ This is a student project for the NextLeap PM Fellowship. It is not the official
 | Expense ratio, exit load, minimum SIP, ELSS lock-in | Advice, such as "Should I buy or sell?" |
 | Riskometer and benchmark | Stating or comparing returns (it links to the official factsheet) |
 | How to get a capital-gains or account statement | Funds outside the list above |
-| What these terms mean | Any message with a PAN, Aadhaar, phone number, email, account number or OTP |
+| Fund managers, top holdings, fund size and other facts written in the official documents | Any message with a PAN, Aadhaar, phone number, email, account number or OTP |
 
 On a fund's page, a question that names no fund is answered for that fund.
 
@@ -40,12 +40,28 @@ To host it, import the repository in Vercel and add `GEMINI_API_KEY` as an envir
 
 ## How it works
 
-1. **Privacy check:** the browser blocks messages with personal details before they are sent. The server checks again. Nothing is stored.
-2. **Refusals:** advice, returns and other funds are caught by rules.
-3. **Search:** the app picks the fund, then the official passages that match the question.
-4. **Answer:** Gemini words the answer from those passages. If it uses a number that isn't in the passage, or can't be reached, the app shows the official passage instead.
+Money Sutra is a team of agents. The customer only ever talks to one chatbot.
 
-To add a fund, list its official pages in `data/sources.js` and its facts in `data/funds.js`.
+1. **Master agent:** every question comes here first. It blocks personal details, refuses advice and returns, and picks the right expert.
+2. **Fund experts:** there is one for each fund, and each sees only its own fund's documents.
+3. **General desk:** it answers questions that aren't about one fund, such as how to get a capital-gains statement.
+
+**How the master agent picks an expert**
+
+| The customer asks | It goes to |
+|---|---|
+| "What is the ER?" on the Large Cap page | Large Cap expert |
+| "ER of small cap?" on the Large Cap page | Small Cap expert |
+| "ER of small cap and mid cap?" | Both experts, in one combined answer |
+| Something that names no fund, on a page about no fund | Gemini works out the fund. If it can't, the customer is asked to choose |
+
+**How an expert answers:** it finds the matching passages in its documents, and Gemini words the answer from them. An answer is thrown away if it has a number that isn't in the passage. Experts never calculate, compare returns or read charts.
+
+**To add a fund**
+
+1. List its official pages in `data/sources.js` and its facts in `data/funds.js`.
+2. Save its factsheet and SID in `documents/`.
+3. Run `node scripts/build-experts.mjs`. This creates its expert.
 
 ## Known limits
 
@@ -54,7 +70,8 @@ To add a fund, list its official pages in `data/sources.js` and its facts in `da
   - **Small Cap exit load:** 1% within 1 year in the factsheet and SID, but within 15 days in the KIM.
   - **Mid Cap exit load:** 0.5% within 3 months in the factsheet and SID, but 1% within 15 days in the KIM.
   - **Flexi Cap minimum SIP:** ₹1000 in the factsheet, but ₹250 in the SID's SIP table.
-- The long documents (factsheet, SIDs and KIMs) were read in the relevant sections, not cover to cover.
+- Experts search the full SID and the main facts from the factsheet. The KIM is used only for the riskometer, because it summarises the SID.
+- If Gemini can't be reached, the main facts still work, but questions that need the full documents don't.
 - The privacy check finds numbers, emails and UPI IDs. It can't recognise names or postal addresses.
 - It understands English best.
 - Gemini's free tier has a usage limit, and Google may use free-tier questions to improve its products.
