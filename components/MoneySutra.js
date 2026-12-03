@@ -25,6 +25,7 @@ export default function MoneySutra({ funds }) {
   const [entries, setEntries] = useState([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
+  const lastPath = useRef(null);
   const launcher = useRef(null);
   const panel = useRef(null);
   const log = useRef(null);
@@ -32,7 +33,14 @@ export default function MoneySutra({ funds }) {
   // While the chat is open, the page behind it can't be reached.
   useEffect(() => {
     document.getElementById("app").inert = open;
-    if (open) panel.current.focus();
+    if (!open) return;
+    panel.current.focus();
+    const onBack = () => {
+      setOpen(false);
+      requestAnimationFrame(() => launcher.current?.focus());
+    };
+    window.addEventListener("popstate", onBack);
+    return () => window.removeEventListener("popstate", onBack);
   }, [open]);
 
   // Show the newest question and its answer.
@@ -41,10 +49,16 @@ export default function MoneySutra({ funds }) {
     if (last) log.current.scrollTop = last.offsetTop - 16;
   }, [entries, open]);
 
-  function close() {
-    setOpen(false);
-    requestAnimationFrame(() => launcher.current?.focus());
+  // Opening the chat adds a step to the history, so the phone's Back button closes it
+  // and the fund page stays. The Close button takes the same step back.
+  function show() {
+    // A different page starts a new chat, so one fund's answers never show on another's page.
+    if (lastPath.current !== path) setEntries([]);
+    lastPath.current = path;
+    window.history.pushState(null, "");
+    setOpen(true);
   }
+  const close = () => window.history.back();
 
   async function ask(text) {
     const question = text.trim();
@@ -78,7 +92,7 @@ export default function MoneySutra({ funds }) {
 
   if (!open) {
     return (
-      <button type="button" className="launcher" ref={launcher} onClick={() => setOpen(true)} aria-label="Chat with Money Sutra">
+      <button type="button" className="launcher" ref={launcher} onClick={show} aria-label="Chat with Money Sutra">
         <Logo />
       </button>
     );
@@ -93,7 +107,7 @@ export default function MoneySutra({ funds }) {
             <h2 id="chat-title">Money Sutra</h2>
             <p>{fund ? `About ${fund.name}` : "Facts about mutual funds"}</p>
           </div>
-          <button type="button" onClick={close} aria-label="Close chat"><X /></button>
+          <button type="button" onClick={close} aria-label="Close chat">Close <X size={20} /></button>
         </header>
 
         <div className="log" ref={log} aria-live="polite">
