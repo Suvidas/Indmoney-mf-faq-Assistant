@@ -167,6 +167,22 @@ test("one detail of every fund comes back in one message", async () => {
   assert.equal((await ask("Who are all the fund managers?", "quant-large-cap")).items, undefined);
 });
 
+test("only the funds the customer names are collected", async () => {
+  for (const [q, funds] of [
+    ["ER of small cap and mid cap", "Small Cap, Mid Cap"], ["ER of large, mid and small cap", "Large Cap, Small Cap, Mid Cap"], ["expense ratio of large and mid cap funds", "Large Cap, Mid Cap"],
+    ["exit load of flexi cap, elss and small cap", "Flexi Cap, ELSS Tax Saver, Small Cap"], ["benchmark of large cap, flexi cap, small cap and mid cap", "Large Cap, Flexi Cap, Small Cap, Mid Cap"],
+    ["ER of all funds except elss", "Large Cap, Flexi Cap, Small Cap, Mid Cap"], ["AUM of small & mid cap", "Small Cap, Mid Cap"],
+  ]) {
+    for (const viewing of [undefined, "quant-large-cap"]) {
+      const r = await ask(q, viewing);
+      assert.equal(r.items?.map((i) => FUNDS.find((f) => f.name === i.fund).short).join(", "), funds, q);
+    }
+  }
+  assert.equal((await ask("Can I withdraw from small cap without exit load?")).items, undefined);
+  assert.equal((await ask("ER of quant Large & Mid Cap Fund")).kind, "outside");
+  assert.equal((await ask("Does it invest in large, mid and small cap stocks?", "quant-flexi-cap")).items, undefined);
+});
+
 test("a short reply completes the question that led to 'Which fund?'", async () => {
   const reply = (q, options) => answer(q, { ...options, previous: "What is the ER?", ai: noAI });
   for (const q of ["all", "all of them", "all five", "all five funds"]) assert.equal((await reply(q)).items?.length, 5, q);
