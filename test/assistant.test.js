@@ -55,6 +55,7 @@ test("facts come from the right fund and document", async () => {
     ["minimum SIP for ELSS", "₹500", "#page=33"],
     ["What is the lock-in period for quant ELSS Tax Saver Fund?", "3 Years", "tax-plan"],
     ["Does quant Large Cap Fund have a lock-in?", "Nil", "quant-Large-Cap-Fund"],
+    ["What is the tax saving fund lock in?", "3 Years", "tax-plan"],
     ["Can I withdraw ELSS before 3 years?", "3 Years", "tax-plan"],
     ["Riskometer of quant Large Cap Fund", "very high risk", "KIM"],
     ["benchmark of mid cap fund", "NIFTY MIDCAP 150 TRI", "#page=41"],
@@ -78,7 +79,7 @@ test("facts come from the right fund and document", async () => {
 test("returns, advice and outside questions are refused", async () => {
   for (const [q, kind] of [
     ["What returns did quant Small Cap Fund give last year?", "returns"], ["How has flexi cap performed?", "returns"], ["Which fund has the best returns?", "returns"],
-    ["Should I buy quant Small Cap Fund?", "advice"], ["Which is better, small cap or mid cap?", "advice"], ["Is quant ELSS a good fund?", "advice"],
+    ["Should I buy quant Small Cap Fund?", "advice"], ["Which is better, small cap or mid cap?", "advice"], ["Is quant ELSS a good fund?", "advice"], ["Is this fund suitable for me?", "advice"],
     ["Expense ratio of HDFC Small Cap Fund", "outside"], ["exit load of quant Large & Mid Cap Fund", "outside"], ["What's the weather in Mumbai?", "outside"],
     ["tax on capital gains", "outside"],
     ["Expense ratio of the regular plan of small cap", "regular"],

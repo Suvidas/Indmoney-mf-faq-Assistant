@@ -21,7 +21,7 @@ export const FUNDS = [
     related: "What is the Choti SIP in quant Flexi Cap Fund?",
   },
   {
-    id: "quant-elss-tax-saver", house: "quant", name: "quant ELSS Tax Saver Fund", short: "ELSS Tax Saver", match: /\belss\b|tax[\s-]?saver/i,
+    id: "quant-elss-tax-saver", house: "quant", name: "quant ELSS Tax Saver Fund", short: "ELSS Tax Saver", match: /\belss\b|tax[\s-]?sav(er|ing)/i,
     expense: "1.29%", exit: "NIL. However, the scheme has lock-in period of 3 years.", exitShort: "Nil", sip: "₹500", lump: "₹500", lockin: "3 Years from the date of allotment of the respective Units", benchmark: "NIFTY 500 TRI", risk: "very high",
     type: "An open ended equity linked saving scheme with a statutory lock in of 3 years and tax benefit",
     sources: { factsheet: "factsheet", page: "pageElss", sid: "sidElss", kim: "kimElss" }, pages: { factsheet: 33, sid: 4 },
