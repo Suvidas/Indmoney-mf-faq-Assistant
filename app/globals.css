@@ -115,9 +115,7 @@ button:disabled { cursor: default; opacity: 0.5; }
 @keyframes rise { from { translate: 0 3rem; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .chat { animation: none; } }
 .chat header { display: flex; align-items: center; gap: 0.7rem; padding: 0.75rem 0.6rem 0.75rem 1rem; background: var(--navy); color: #fff; }
-.chat header div { flex: 1; min-width: 0; }
-.chat h2 { font-size: 1.125rem; font-weight: 700; line-height: 1.2; }
-.chat header p { color: #d3daec; font-size: 0.875rem; }
+.chat h2 { flex: 1; font-size: 1.125rem; font-weight: 700; line-height: 1.2; }
 .chat header button { display: grid; place-items: center; flex: none; width: 40px; height: 40px; margin-right: 0.4rem; border-radius: 50%; background: #fff; color: var(--navy); }
 .badge { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: #15192a; }
 .badge svg { width: 25px; }

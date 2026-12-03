@@ -103,10 +103,7 @@ export default function MoneySutra({ funds }) {
       <section className="chat" role="dialog" aria-modal="true" aria-labelledby="chat-title" tabIndex={-1} ref={panel} onKeyDown={(event) => event.key === "Escape" && close()}>
         <header>
           <span className="badge"><Logo /></span>
-          <div>
-            <h2 id="chat-title">Money Sutra</h2>
-            <p>{fund ? `About ${fund.name}` : "Facts about mutual funds"}</p>
-          </div>
+          <h2 id="chat-title">Money Sutra</h2>
           <button type="button" onClick={close} aria-label="Close chat"><X size={22} strokeWidth={2.75} /></button>
         </header>
 
